@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            text-align: center;
+            
+        }
+        #result{
+            height: 100px;
+            width: 200px;
+            border: 2px solid black;
+            margin: 10px auto ;
+        }
+        input[type='number']{
+            margin-top: 50px;
+        }
+    </style>
+</head>
+<body>
+    <div>
+        <input type="number" placeholder="Enter a two digit number">
+        <button>check</button>
+        <div id="result">
+            <h3>Result is Appear here</h3>
+        </div>
+    </div>
+    <script>
+        let btn=document.querySelector("button");
+        let input=document.querySelector("input");
+        btn.addEventListener("click", function(){
+            let number=generateNmber();
+            let h3=document.querySelector("h3");
+            if(input.value!==""){
+                if(input.value==number){
+                
+                
+                h3.innerText=`user entere number is right ${number}`;
+            }
+            else{
+                
+                
+                //let res2= 
+                h3.innerText=` ${input.value} is wrong number Try Again `
+                
+            }
+            }
+            else{
+                h3.innerText=`enter a value`;
+            }
+            
+            
+        })
+        function generateNmber(){
+            let num=Math.floor(Math.random()*100);
+            return num;
+        }
+        
+    </script>
+</body>
+</html>
